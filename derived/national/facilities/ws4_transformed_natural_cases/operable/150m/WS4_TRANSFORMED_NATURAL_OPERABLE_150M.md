@@ -63,7 +63,25 @@ estimate, not an AAC, policy result, tenure plan, or investment case.
 
 Province shortfalls: QC: 20.3139 Mm3/yr, AB: 7.8321 Mm3/yr, SK: 4.1050 Mm3/yr, NB: 2.8162 Mm3/yr, NS: 2.0517 Mm3/yr, NL: 1.4246 Mm3/yr, ON: 0.5096 Mm3/yr, PE: 0.4494 Mm3/yr, MB: 0.0739 Mm3/yr.
 
-The same provincial shares and mask reach a schedule-only maximum of 0.0000 Mm3/yr nominal control (0.0000 Mm3/yr operable harvest) when jurisdictions without operable coverage are excluded from the adequacy test.
+The same provincial shares and mask reach a schedule-only maximum of 0.0404 Mm3/yr nominal control (0.0826 Mm3/yr operable harvest) on the 11 covered provinces. PE (share 0.2996%, target 0.4494 Mm3/yr), NU (share 0.0000%, target 0.0000 Mm3/yr) have no operable tenure/mask coverage; they are reported separately as `no_operable_coverage` and excluded from the common-control adequacy requirement. NS periods 0-1 (first eligible period 2, period-0 eligible volume 0.0000 Mm3): no operable block is at or above rotation before the first eligible period. Those initial periods are reported as an eligibility gap, not used to collapse the maximum; the unchanged per-period even-flow target binds from the first eligible period onward.
+
+**Province eligibility and shortfall at the nominal control:**
+
+| Province | Status | Operable Mha | Operable blocks | Eligible P0 blocks | Eligible P0 Mm3 | First eligible period | Target Mm3/yr | P0 shortfall Mm3 | Province shortfall Mm3 |
+|---|---|---|---|---|---|---|---|---|---|
+| BC | eligible at period 0 | 22.116 | 164,442 | 94,131 | 4957.2771 | 0 | 45.2239 | 0.0000 | 0.0000 |
+| AB | eligible at period 0 | 10.731 | 47,774 | 4,283 | 292.1191 | 0 | 30.1000 | 0.6260 | 783.2111 |
+| SK | eligible at period 0 | 2.648 | 12,040 | 115 | 4.8683 | 0 | 6.4602 | 59.5921 | 410.5050 |
+| MB | eligible at period 0 | 2.146 | 9,272 | 149 | 9.3343 | 0 | 1.6880 | 7.2285 | 7.3879 |
+| ON | eligible at period 0 | 22.317 | 71,707 | 3,019 | 177.6027 | 0 | 20.0637 | 16.7822 | 50.9607 |
+| QC | eligible at period 0 | 10.501 | 45,146 | 5,932 | 155.4934 | 0 | 34.1152 | 181.5287 | 2031.3852 |
+| NB | eligible at period 0 | 1.748 | 7,685 | 1 | 0.0160 | 0 | 6.2347 | 62.3305 | 281.6240 |
+| NS | no eligible period-0 block | 0.850 | 3,311 | 0 | 0.0000 | 2 | 3.5511 | 35.5109 | 205.1721 |
+| PE | no operable coverage | 0.000 | 0 | 0 | 0.0000 | n/a | 0.4494 | 4.4936 | 44.9358 |
+| NL | eligible at period 0 | 0.673 | 2,660 | 339 | 7.9710 | 0 | 2.0122 | 11.9270 | 142.4566 |
+| YT | eligible at period 0 | 1.468 | 6,025 | 443 | 11.8622 | 0 | 0.0653 | 0.0000 | 0.0000 |
+| NT | eligible at period 0 | 0.177 | 690 | 51 | 0.9386 | 0 | 0.0364 | 0.0000 | 0.0000 |
+| NU | no operable coverage | 0.000 | 0 | 0 | 0.0000 | n/a | 0.0000 | 0.0000 | 0.0000 |
 
 ## 4. Harvest by province
 

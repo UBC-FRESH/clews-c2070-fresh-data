@@ -47,16 +47,37 @@ Reference values are the frozen v5.1 case targets. Full metric tables are in
 
 | Case | Target Mm3/yr | Annual min Mm3/yr | Annual max Mm3/yr | Annual mean Mm3/yr | Period shortfall Mm3 | Province shortfall Mm3 | Sustained | Covered sustained | Blocks | Area Mha | Max nominal Mm3/yr | Max operable Mm3/yr |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 100m | 100.000000 | 73.0999 | 99.4616 | 86.9061 | 1309.3890 | 1418.8131 | False | False | 172,210 | 38.957 | 0.0000 | 0.0000 |
-| 119m | 118.977339 | 80.5863 | 125.4384 | 100.5362 | 1844.1182 | 2056.0731 | False | False | 198,844 | 44.636 | 0.0000 | 0.0000 |
-| 150m | 150.000000 | 88.1912 | 128.7428 | 111.2426 | 3875.7402 | 3957.6383 | False | False | 221,091 | 49.773 | 0.0000 | 0.0000 |
+| 100m | 100.000000 | 73.0999 | 99.4616 | 86.9061 | 1309.3890 | 1418.8131 | False | False | 172,210 | 38.957 | 0.0269 | 0.0713 |
+| 119m | 118.977339 | 80.5863 | 125.4384 | 100.5362 | 1844.1182 | 2056.0731 | False | False | 198,844 | 44.636 | 0.0321 | 0.0755 |
+| 150m | 150.000000 | 88.1912 | 128.7428 | 111.2426 | 3875.7402 | 3957.6383 | False | False | 221,091 | 49.773 | 0.0404 | 0.0826 |
 
 The operable landbase is the unchanged `screen_core30` province-share mask:
 370,752 blocks,
 75.374 Mha. It is
 an area-share proxy, not a legal THLB, slope screen, or spatial road overlay.
 Provincial shortfalls are retained and the cross-province fallback is disabled.
-No target is forced; the schedule-only maximum sustainable level is reported.
+No target is forced.
+
+| Case | Max nominal Mm3/yr | Max operable Mm3/yr | No operable coverage | Initial eligibility gap | Nominal adequacy shortfalls |
+|---|---|---|---|---|---|
+| 100m | 0.0269 | 0.0713 | PE, NU | NS P0-1 (first P2, eligible P0 0.0000 Mm3) | QC, NB, SK, NL, NS |
+| 119m | 0.0321 | 0.0755 | PE, NU | NS P0-1 (first P2, eligible P0 0.0000 Mm3) | QC, NB, SK, NL, AB, NS, MB |
+| 150m | 0.0404 | 0.0826 | PE, NU | NS P0-1 (first P2, eligible P0 0.0000 Mm3) | QC, AB, SK, NB, NL, NS, ON, MB |
+
+PE and NU have no operable tenure/mask coverage and are excluded from the
+common-control requirement; they are reported as `no_operable_coverage`, not as
+zero harvest. A covered province whose first operable block reaches rotation
+after period 0 is tested from its first eligible period; earlier periods are
+reported as an initial eligibility gap and do not collapse the maximum. From
+that first eligible period onward the unchanged per-period even-flow target
+binds, including positive-but-insufficient volume and zero volume caused by
+earlier harvest. Rotation is never relaxed. The remaining strict cap is real:
+NB has one eligible operable block at period 0 with 0.016 Mm3 of eligible
+volume against a 62.35 Mm3 period target at the 119 Mm3 control, so the strict
+common control is about 0.03 Mm3/yr. Treating that block as zero eligibility or
+relaxing NB's fixed share would be a different, unapproved policy change.
+Per-province evidence for every case is in `max_sustainable_by_province.csv`
+under each case directory and in `operable_eligibility_by_province.csv`.
 
 ## 5. OSeCAN handoff
 

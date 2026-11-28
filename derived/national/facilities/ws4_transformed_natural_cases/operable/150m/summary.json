@@ -717,7 +717,7 @@
     "sustained": true,
     "target_annual_m3": 150000000.2
   },
-  "generated_utc": "2026-11-28T17:34:50+00:00",
+  "generated_utc": "2026-11-28T18:10:13+00:00",
   "harvest": {
     "annual_mean_m3": 111242597.95457003,
     "first_period_annual_mean_m3": 112007995.21880282,
@@ -1204,24 +1204,470 @@
     "ws4_derived": true
   },
   "max_sustainable": {
+    "adequacy_shortfall_by_province": [
+      {
+        "province": "QC",
+        "shortfall_m3": 2031385179.2606492
+      },
+      {
+        "province": "AB",
+        "shortfall_m3": 783211075.0959976
+      },
+      {
+        "province": "SK",
+        "shortfall_m3": 410504980.0944063
+      },
+      {
+        "province": "NB",
+        "shortfall_m3": 281623991.8970701
+      },
+      {
+        "province": "NL",
+        "shortfall_m3": 142456625.53866315
+      },
+      {
+        "province": "NS",
+        "shortfall_m3": 134150185.73182684
+      },
+      {
+        "province": "ON",
+        "shortfall_m3": 50960707.61893493
+      },
+      {
+        "province": "MB",
+        "shortfall_m3": 7387878.096892778
+      }
+    ],
     "binding_provinces": [
       "QC",
       "AB",
       "SK",
       "NB",
-      "NS",
       "NL",
+      "NS",
       "ON",
-      "PE",
       "MB"
     ],
-    "iterations": 12,
+    "covered_provinces": [
+      "AB",
+      "BC",
+      "MB",
+      "NB",
+      "NL",
+      "NS",
+      "NT",
+      "ON",
+      "QC",
+      "SK",
+      "YT"
+    ],
+    "iterations": 24,
     "label": "schedule_only_diagnostic",
-    "max_nominal_control_m3": 0.0,
-    "max_operable_harvest_m3": 0.0,
-    "method": "no positive nominal control was sustainable on the covered provinces; the maximum is reported as zero and no target is forced",
+    "max_nominal_control_m3": 40420.88990832567,
+    "max_operable_harvest_m3": 82628.9915194361,
+    "method": "binary search on the nominal control total with the case's frozen provincial shares and the operable mask; adequacy is tested on covered provinces from each province's first period with an eligible operable block; zero-coverage provinces are excluded and reported separately; schedule volumes are exact and no WS4 run is used in the search",
+    "no_operable_coverage": [
+      {
+        "period_0_shortfall_m3": 4493582.992510695,
+        "province": "PE",
+        "share": 0.002995721991012834,
+        "target_annual_m3": 449358.2992510695
+      },
+      {
+        "period_0_shortfall_m3": 0.0,
+        "province": "NU",
+        "share": 0.0,
+        "target_annual_m3": 0.0
+      }
+    ],
     "nominal_sustained_on_covered": false,
-    "search_tolerance_m3": 36621.09379882812,
+    "pre_eligibility_gap": [
+      {
+        "eligible_period_0_blocks": 0,
+        "eligible_period_0_volume_m3": 0.0,
+        "first_eligible_period": 2,
+        "period_0_shortfall_m3": 35510947.44081508,
+        "periods": [
+          0,
+          1
+        ],
+        "province": "NS",
+        "target_annual_m3": 3551094.7440815084,
+        "target_period_0_m3": 35510947.44081508
+      }
+    ],
+    "province_diagnostics": [
+      {
+        "achieved_period_0_m3": 452280637.1718927,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 94131,
+        "eligible_period_0_volume_m3": 4957277090.336471,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 22115911.31999905,
+        "operable_blocks": 164442,
+        "period_0_shortfall_m3": 0.0,
+        "pre_eligibility_periods": [],
+        "province": "BC",
+        "province_shortfall_m3": 0.0,
+        "share": 0.30149251909552244,
+        "status": "eligible_period_0",
+        "target_annual_m3": 45223877.924626864,
+        "target_period_0_m3": 452238779.24626863
+      },
+      {
+        "achieved_period_0_m3": 300374023.2146759,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 4283,
+        "eligible_period_0_volume_m3": 292119113.17625314,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 10731186.899999613,
+        "operable_blocks": 47774,
+        "period_0_shortfall_m3": 625976.7836574316,
+        "pre_eligibility_periods": [],
+        "province": "AB",
+        "province_shortfall_m3": 783211075.0959976,
+        "share": 0.200666666398,
+        "status": "eligible_period_0",
+        "target_annual_m3": 30099999.99983333,
+        "target_period_0_m3": 300999999.99833333
+      },
+      {
+        "achieved_period_0_m3": 5009432.032031171,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 115,
+        "eligible_period_0_volume_m3": 4868281.85737927,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 2648245.4999999916,
+        "operable_blocks": 12040,
+        "period_0_shortfall_m3": 59592119.360299565,
+        "pre_eligibility_periods": [],
+        "province": "SK",
+        "province_shortfall_m3": 410504980.0944063,
+        "share": 0.04306770087079689,
+        "status": "eligible_period_0",
+        "target_annual_m3": 6460155.139233073,
+        "target_period_0_m3": 64601551.392330736
+      },
+      {
+        "achieved_period_0_m3": 9651340.813391127,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 149,
+        "eligible_period_0_volume_m3": 9334296.981923467,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 2145517.5600000136,
+        "operable_blocks": 9272,
+        "period_0_shortfall_m3": 7228543.158475731,
+        "pre_eligibility_periods": [],
+        "province": "MB",
+        "province_shortfall_m3": 7387878.096892778,
+        "share": 0.011253255966240232,
+        "status": "eligible_period_0",
+        "target_annual_m3": 1687988.3971866858,
+        "target_period_0_m3": 16879883.971866857
+      },
+      {
+        "achieved_period_0_m3": 183854831.44484577,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 3019,
+        "eligible_period_0_volume_m3": 177602743.26685387,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 22317261.83999933,
+        "operable_blocks": 71707,
+        "period_0_shortfall_m3": 16782198.220759183,
+        "pre_eligibility_periods": [],
+        "province": "ON",
+        "province_shortfall_m3": 50960707.61893493,
+        "share": 0.13375801959872594,
+        "status": "eligible_period_0",
+        "target_annual_m3": 20063702.966560494,
+        "target_period_0_m3": 200637029.66560495
+      },
+      {
+        "achieved_period_0_m3": 159623285.58395573,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 5932,
+        "eligible_period_0_volume_m3": 155493373.7773437,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 10500699.779999908,
+        "operable_blocks": 45146,
+        "period_0_shortfall_m3": 181528714.34745756,
+        "pre_eligibility_periods": [],
+        "province": "QC",
+        "province_shortfall_m3": 2031385179.2606492,
+        "share": 0.22743466631769602,
+        "status": "eligible_period_0",
+        "target_annual_m3": 34115199.99314133,
+        "target_period_0_m3": 341151999.9314133
+      },
+      {
+        "achieved_period_0_m3": 16537.14755743792,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 1,
+        "eligible_period_0_volume_m3": 15994.218495875271,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 1747553.4000000078,
+        "operable_blocks": 7685,
+        "period_0_shortfall_m3": 62330463.24853089,
+        "pre_eligibility_periods": [],
+        "province": "NB",
+        "province_shortfall_m3": 281623991.8970701,
+        "share": 0.041564666875305994,
+        "status": "eligible_period_0",
+        "target_annual_m3": 6234700.039608832,
+        "target_period_0_m3": 62347000.396088324
+      },
+      {
+        "achieved_period_0_m3": 0.0,
+        "adequacy_periods": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 0,
+        "eligible_period_0_volume_m3": 0.0,
+        "first_eligible_period": 2,
+        "mask_status": "selected",
+        "operable_area_ha": 849804.3000000016,
+        "operable_blocks": 3311,
+        "period_0_shortfall_m3": 35510947.44081508,
+        "pre_eligibility_periods": [
+          0,
+          1
+        ],
+        "province": "NS",
+        "province_shortfall_m3": 205172080.61345702,
+        "share": 0.023673964928978105,
+        "status": "no_eligible_period_0",
+        "target_annual_m3": 3551094.7440815084,
+        "target_period_0_m3": 35510947.44081508
+      },
+      {
+        "achieved_period_0_m3": 0.0,
+        "adequacy_periods": [],
+        "coverage_available": false,
+        "eligible_period_0_blocks": 0,
+        "eligible_period_0_volume_m3": 0.0,
+        "first_eligible_period": null,
+        "mask_status": "no_tenure_coverage",
+        "operable_area_ha": 0.0,
+        "operable_blocks": 0,
+        "period_0_shortfall_m3": 4493582.992510695,
+        "pre_eligibility_periods": [],
+        "province": "PE",
+        "province_shortfall_m3": 44935829.92510695,
+        "share": 0.002995721991012834,
+        "status": "no_operable_coverage",
+        "target_annual_m3": 449358.2992510695,
+        "target_period_0_m3": 4493582.992510695
+      },
+      {
+        "achieved_period_0_m3": 8195301.701314138,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 339,
+        "eligible_period_0_volume_m3": 7971020.4207255235,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 672920.0099999994,
+        "operable_blocks": 2660,
+        "period_0_shortfall_m3": 11927028.765148642,
+        "pre_eligibility_periods": [],
+        "province": "NL",
+        "province_shortfall_m3": 142456625.53866315,
+        "share": 0.013414886959755339,
+        "status": "eligible_period_0",
+        "target_annual_m3": 2012233.0466462781,
+        "target_period_0_m3": 20122330.46646278
+      },
+      {
+        "achieved_period_0_m3": 701479.1588665766,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 443,
+        "eligible_period_0_volume_m3": 11862237.570385527,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 1467963.630000004,
+        "operable_blocks": 6025,
+        "period_0_shortfall_m3": 0.0,
+        "pre_eligibility_periods": [],
+        "province": "YT",
+        "province_shortfall_m3": 0.0,
+        "share": 0.000435423998693728,
+        "status": "eligible_period_0",
+        "target_annual_m3": 65313.599891144,
+        "target_period_0_m3": 653135.9989114399
+      },
+      {
+        "achieved_period_0_m3": 373083.9194979083,
+        "adequacy_periods": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "coverage_available": true,
+        "eligible_period_0_blocks": 51,
+        "eligible_period_0_volume_m3": 938596.8987951102,
+        "first_eligible_period": 0,
+        "mask_status": "selected",
+        "operable_area_ha": 176981.75999999998,
+        "operable_blocks": 690,
+        "period_0_shortfall_m3": 0.0,
+        "pre_eligibility_periods": [],
+        "province": "NT",
+        "province_shortfall_m3": 0.0,
+        "share": 0.00024250699927247897,
+        "status": "eligible_period_0",
+        "target_annual_m3": 36376.049939373246,
+        "target_period_0_m3": 363760.49939373246
+      },
+      {
+        "achieved_period_0_m3": 0.0,
+        "adequacy_periods": [],
+        "coverage_available": false,
+        "eligible_period_0_blocks": 0,
+        "eligible_period_0_volume_m3": 0.0,
+        "first_eligible_period": null,
+        "mask_status": "no_tenure_coverage",
+        "operable_area_ha": 0.0,
+        "operable_blocks": 0,
+        "period_0_shortfall_m3": 0.0,
+        "pre_eligibility_periods": [],
+        "province": "NU",
+        "province_shortfall_m3": 0.0,
+        "share": 0.0,
+        "status": "no_operable_coverage",
+        "target_annual_m3": 0.0,
+        "target_period_0_m3": 0.0
+      }
+    ],
+    "search_tolerance_m3": 8.940696728233888,
     "shortfall_by_province": [
       {
         "province": "QC",
@@ -1343,7 +1789,7 @@
       "174": 33
     }
   },
-  "run_status": "created",
+  "run_status": "reused",
   "schedule": {
     "annual_cv": 0.1083849554305656,
     "annual_floor_gap_m3": 61808818.18307449,
@@ -1436,6 +1882,7 @@
   "schedule_files": {
     "age_class_harvest.csv": "6911d92fa5e212d30f5aeba7daff42fbb111b7a5f5316476fdc1128ef3f55475",
     "annual_harvest.csv": "6b342335d15c9c6bfc8fd3d7d56df87686ebe8bdea179c74f487b0a36cc63130",
+    "max_sustainable_by_province.csv": "d39de0ff684874083c5bd89701ce995be308475e8fb8f9eac2b1a3a6829509cf",
     "period_harvest.csv": "9c87714b07bd65f3a347e87e4124e8a4959922307e77a77f8e7f364f9c6d671a",
     "province_harvest.csv": "42baf62bafd9d80c78545cbc1708855f44bfdf7a7327d7ed13a21b060c6bfa84",
     "province_period_harvest.csv": "94c6b4d25411b1edb147ad96774c33bdddef24a726ac2e694e188385f922cbc2",
