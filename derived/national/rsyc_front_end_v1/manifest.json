@@ -1,0 +1,550 @@
+{
+  "artifact": "national_rsyc_front_end_v1",
+  "schema_version": "national-rsyc-front-end-manifest/1",
+  "source_commit": "79215efc848e01abe868ed3ed012fabfb75db55a",
+  "generated_utc": "2026-12-07T08:31:49.462519+00:00",
+  "inputs": {
+    "national_rsyc_library": {
+      "path": "data/derived/national/assortments/rsyc_tile_production/rsyc_tile_production_library.csv",
+      "sha256": "23767f1ce6b198d9842f68c68c1bdb2703a96b81804d86cfe4792c8152158256",
+      "bytes": 1413355
+    },
+    "national_transform_metadata": {
+      "path": "data/derived/national/rsyc_transform_natural_v1/curve_metadata.csv",
+      "sha256": "071efa831a47c90940c2a212bebe241515a871466ee257256e91847e289b5291",
+      "bytes": 2111071
+    }
+  },
+  "outputs": {
+    "curves": {
+      "path": "data/derived/national/rsyc_front_end_v1/curves.json",
+      "sha256": "9bd9a9c9e40a3b1a10407287eb8700b79b819da2904803e463854041dbdf64b4",
+      "bytes": 30127809,
+      "curves": 3948
+    },
+    "curve_metadata": {
+      "path": "data/derived/national/rsyc_front_end_v1/curve_metadata.csv",
+      "sha256": "86ae0990d16195e29ca78e0b8dd482cdfe83b5cb51d6fa29e251e6647a10aca8",
+      "bytes": 2057022,
+      "rows": 3948
+    },
+    "summary": {
+      "path": "data/derived/national/rsyc_front_end_v1/summary.json",
+      "sha256": "e2ca08ad4b952d9c7eb25e85c907e4a499d9275a9c3e8b31863e708dfecaaa17",
+      "bytes": 47045
+    },
+    "REPORT": {
+      "path": "data/derived/national/rsyc_front_end_v1/REPORT.md",
+      "sha256": "10a47de1ebdc2fb06e1cd79df5c8f14b002d6a649f5738817a76abbed9c8f58b",
+      "bytes": 14341
+    }
+  },
+  "counts": {
+    "attempted": 3948,
+    "reused_bc": 485,
+    "reused_qc": 674,
+    "built": 2789,
+    "unreachable": 0,
+    "failed": 0
+  },
+  "target_sources": {
+    "accepted_bc_front_end": 485,
+    "accepted_qc_front_end": 674,
+    "national_natural_transform_prior": 2789
+  },
+  "caveat": "The 2,789 built curves target cmai_age_transformed from the national natural transform; that is a national prior, not a provincial CMAI observation. Exact target attainment is by construction, not independent validation.",
+  "inherited_qc_checks": {
+    "count": 61,
+    "description": "Reused QC curves accepted with inherited total_infl 4-8; arrays are preserved and the curves are labelled by their inherited hard-check reason.",
+    "curves": [
+      {
+        "cell_key": "tile:B28|QC|BROADLEAF",
+        "accepted_uid": "113",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:C24|QC|BROADLEAF",
+        "accepted_uid": "217",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:C28|QC|PINU.STR",
+        "accepted_uid": "256",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:E30|QC|BROADLEAF",
+        "accepted_uid": "692",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:F31|QC|BROADLEAF",
+        "accepted_uid": "1060",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:F32|QC|BROADLEAF",
+        "accepted_uid": "1076",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:G23|QC|BROADLEAF",
+        "accepted_uid": "1300",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:G28|QC|ABIE.BAL",
+        "accepted_uid": "1347",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:G29|QC|ABIE.BAL",
+        "accepted_uid": "1355",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:H24|QC|BROADLEAF",
+        "accepted_uid": "1650",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:H26|QC|BROADLEAF",
+        "accepted_uid": "1662",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:H27|QC|BROADLEAF",
+        "accepted_uid": "1668",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:I25|QC|BROADLEAF",
+        "accepted_uid": "1977",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:I26|QC|BROADLEAF",
+        "accepted_uid": "1983",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:I27|QC|BROADLEAF",
+        "accepted_uid": "1989",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:I28|QC|BROADLEAF",
+        "accepted_uid": "2001",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:I29|QC|BROADLEAF",
+        "accepted_uid": "2013",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:I32|QC|ABIE.BAL",
+        "accepted_uid": "2054",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J23|QC|BROADLEAF",
+        "accepted_uid": "2256",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J25|QC|BROADLEAF",
+        "accepted_uid": "2274",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J26|QC|ABIE.BAL",
+        "accepted_uid": "2279",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J26|QC|BROADLEAF",
+        "accepted_uid": "2280",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J26|QC|LARI.LAR",
+        "accepted_uid": "2281",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J26|QC|PICE.GLA",
+        "accepted_uid": "2282",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J26|QC|PINU.BAN",
+        "accepted_uid": "2284",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J27|QC|ABIE.BAL",
+        "accepted_uid": "2291",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J27|QC|BROADLEAF",
+        "accepted_uid": "2292",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J27|QC|LARI.LAR",
+        "accepted_uid": "2293",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J27|QC|PICE.GLA",
+        "accepted_uid": "2294",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J27|QC|PINU.BAN",
+        "accepted_uid": "2296",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J28|QC|ABIE.BAL",
+        "accepted_uid": "2303",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J28|QC|BROADLEAF",
+        "accepted_uid": "2304",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J28|QC|LARI.LAR",
+        "accepted_uid": "2305",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J28|QC|PICE.GLA",
+        "accepted_uid": "2306",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J28|QC|PINU.BAN",
+        "accepted_uid": "2308",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J29|QC|BROADLEAF",
+        "accepted_uid": "2316",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J33|QC|ABIE.BAL",
+        "accepted_uid": "2371",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:J33|QC|BROADLEAF",
+        "accepted_uid": "2372",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K23|QC|BROADLEAF",
+        "accepted_uid": "2552",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K24|QC|ABIE.BAL",
+        "accepted_uid": "2557",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K24|QC|BROADLEAF",
+        "accepted_uid": "2558",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K24|QC|LARI.LAR",
+        "accepted_uid": "2559",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K24|QC|PICE.GLA",
+        "accepted_uid": "2560",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K24|QC|PINU.BAN",
+        "accepted_uid": "2562",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K25|QC|ABIE.BAL",
+        "accepted_uid": "2563",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K25|QC|BROADLEAF",
+        "accepted_uid": "2564",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K25|QC|LARI.LAR",
+        "accepted_uid": "2565",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K25|QC|PINU.BAN",
+        "accepted_uid": "2568",
+        "inflections": 6,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:K28|QC|BROADLEAF",
+        "accepted_uid": "2595",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L24|QC|ABIE.BAL",
+        "accepted_uid": "2808",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L24|QC|BROADLEAF",
+        "accepted_uid": "2809",
+        "inflections": 8,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L24|QC|LARI.LAR",
+        "accepted_uid": "2810",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L24|QC|PICE.GLA",
+        "accepted_uid": "2811",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L24|QC|PINU.BAN",
+        "accepted_uid": "2813",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L25|QC|BROADLEAF",
+        "accepted_uid": "2822",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:L28|QC|BROADLEAF",
+        "accepted_uid": "2865",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:M25|QC|ABIE.BAL",
+        "accepted_uid": "3042",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:M25|QC|BROADLEAF",
+        "accepted_uid": "3043",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:M25|QC|LARI.LAR",
+        "accepted_uid": "3044",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:M25|QC|PICE.GLA",
+        "accepted_uid": "3045",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      },
+      {
+        "cell_key": "tile:M25|QC|PINU.BAN",
+        "accepted_uid": "3047",
+        "inflections": 4,
+        "reasons": [
+          "total_infl"
+        ]
+      }
+    ]
+  }
+}
