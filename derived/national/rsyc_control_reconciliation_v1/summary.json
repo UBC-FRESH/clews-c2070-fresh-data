@@ -1,0 +1,1415 @@
+{
+  "artifact": "national_rsyc_control_reconciliation_v1",
+  "schema_version": "national-rsyc-control-reconciliation/1",
+  "generated_utc": "2026-12-08T14:48:29.791022+00:00",
+  "cell_grain": "tile_species",
+  "method": {
+    "contract": "planning/national-rsyc-backbone.md 2.3",
+    "control_age": 100,
+    "residual_ages": [
+      50,
+      100,
+      150
+    ],
+    "allocation": "source ecodistrict x province x species area_ha x published fraction_of_district_province",
+    "composition_total": "allocated-area-weighted mean of the published ecodistrict composition chosen curves",
+    "control_factor": "control_100 / composition_100",
+    "residual": "(control_factor * composition_age - control_age) / control_age",
+    "control_ladder": [
+      "tile_front_end_exact_species",
+      "tile_front_end_group",
+      "tile_front_end_group_fallback"
+    ],
+    "control_selection_within_level": "province with the largest allocated area in the cell; province code breaks ties",
+    "backbone_test_range": [
+      0.68,
+      1.23
+    ],
+    "clipping": "none; no factor is clipped, tuned, or refitted",
+    "area_frame_note": "This is the area-frame reconciliation. The block frame will refine the area weights, not the method."
+  },
+  "inputs": {
+    "area_frame": {
+      "path": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/assortments/national_area_weights/national_area_weights_ecodistrict.csv",
+      "sha256": "1fa20bc69469519e603348e96480b3e8f180794da41afacd3973ef4ebd28b09c",
+      "bytes": 1579339
+    },
+    "overlay": {
+      "path": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/assortments/rsyc_tile_production/tile_ecodistrict_province_weights.csv",
+      "sha256": "a702d077f9c09fd474a94a3d7e1072bca08e15fc47f8e598ce814152e5d788ed",
+      "bytes": 315766
+    },
+    "control_curves": {
+      "path": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_front_end_v1/curves.json",
+      "sha256": "9bd9a9c9e40a3b1a10407287eb8700b79b819da2904803e463854041dbdf64b4",
+      "bytes": 30127809
+    },
+    "composition_curves": {
+      "path": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_ecodistrict_front_end_v1/curves.json",
+      "sha256": "1192de5d68ec87929a96eb90f383972685cfd479fd363ce97de5a55ed3d2e7a7",
+      "bytes": 56439298
+    },
+    "production_library": {
+      "path": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/assortments/rsyc_tile_production/rsyc_tile_production_library.csv",
+      "sha256": "23767f1ce6b198d9842f68c68c1bdb2703a96b81804d86cfe4792c8152158256",
+      "bytes": 1413355
+    }
+  },
+  "counts": {
+    "area_frame_cells": 5800,
+    "overlay_rows": 2642,
+    "overlay_units_without_area_frame": 3,
+    "allocation_records": 18211,
+    "cells": 2816,
+    "cells_with_control": 2816,
+    "control_total_missing": 0,
+    "control_cells_without_allocated_area": 4,
+    "tiles": 385,
+    "species": 12,
+    "composition_keys_used": 5714,
+    "composition_ecodistricts_used": 672
+  },
+  "area": {
+    "source_area_ha": 422475761.5224368,
+    "allocated_area_ha": 422319381.6623234,
+    "unallocated_area_ha": 156379.86011338176,
+    "unallocated_share_of_source": 0.00037015108168537324,
+    "source_cells": 5800,
+    "allocated_source_cells": 5714,
+    "unallocated_source_cells": 86,
+    "unallocated_units": 15,
+    "max_cell_residual_ha": 0.0,
+    "max_cell_residual_key": null,
+    "total_residual_ha": 0.0,
+    "tolerance_ha": 1e-06,
+    "relative_tolerance": 1e-09,
+    "conserved": true,
+    "unallocated": [
+      {
+        "unit_id": "4.2:192:YT",
+        "ecodistrict_id": "192",
+        "province": "YT",
+        "species": "PICE.MAR",
+        "area_ha": 3.4999855794012547,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:192:YT",
+        "ecodistrict_id": "192",
+        "province": "YT",
+        "species": "BROADLEAF",
+        "area_ha": 0.35121737280860543,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:192:YT",
+        "ecodistrict_id": "192",
+        "province": "YT",
+        "species": "PINU.CON",
+        "area_ha": 0.1303147184662521,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:192:YT",
+        "ecodistrict_id": "192",
+        "province": "YT",
+        "species": "PICE.GLA",
+        "area_ha": 0.10879646427929401,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:192:YT",
+        "ecodistrict_id": "192",
+        "province": "YT",
+        "species": "LARI.LAR",
+        "area_ha": 1.219686103053391,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:202:NU",
+        "ecodistrict_id": "202",
+        "province": "NU",
+        "species": "PICE.MAR",
+        "area_ha": 842.683085065335,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:202:NU",
+        "ecodistrict_id": "202",
+        "province": "NU",
+        "species": "BROADLEAF",
+        "area_ha": 301.1645108424127,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:202:NU",
+        "ecodistrict_id": "202",
+        "province": "NU",
+        "species": "PINU.CON",
+        "area_ha": 0.7507997443899512,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:202:NU",
+        "ecodistrict_id": "202",
+        "province": "NU",
+        "species": "PICE.GLA",
+        "area_ha": 383.60067153256387,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:202:NU",
+        "ecodistrict_id": "202",
+        "province": "NU",
+        "species": "LARI.LAR",
+        "area_ha": 165.60093540186062,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:214:NU",
+        "ecodistrict_id": "214",
+        "province": "NU",
+        "species": "PICE.MAR",
+        "area_ha": 70.676753513515,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:214:NU",
+        "ecodistrict_id": "214",
+        "province": "NU",
+        "species": "BROADLEAF",
+        "area_ha": 6.846630692016333,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:214:NU",
+        "ecodistrict_id": "214",
+        "province": "NU",
+        "species": "PINU.CON",
+        "area_ha": 0.029032256454229355,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:214:NU",
+        "ecodistrict_id": "214",
+        "province": "NU",
+        "species": "PICE.GLA",
+        "area_ha": 5.021780235692859,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "4.2:214:NU",
+        "ecodistrict_id": "214",
+        "province": "NU",
+        "species": "LARI.LAR",
+        "area_ha": 19.30580499395728,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:258:NU",
+        "ecodistrict_id": "258",
+        "province": "NU",
+        "species": "PICE.MAR",
+        "area_ha": 42517.49956610426,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:258:NU",
+        "ecodistrict_id": "258",
+        "province": "NU",
+        "species": "BROADLEAF",
+        "area_ha": 172.72833540127613,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:258:NU",
+        "ecodistrict_id": "258",
+        "province": "NU",
+        "species": "PINU.BAN",
+        "area_ha": 362.40011399379,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:258:NU",
+        "ecodistrict_id": "258",
+        "province": "NU",
+        "species": "PINU.CON",
+        "area_ha": 34.90661528613418,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:258:NU",
+        "ecodistrict_id": "258",
+        "province": "NU",
+        "species": "PICE.GLA",
+        "area_ha": 5826.1928998923395,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:258:NU",
+        "ecodistrict_id": "258",
+        "province": "NU",
+        "species": "LARI.LAR",
+        "area_ha": 7238.352510452969,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:259:NU",
+        "ecodistrict_id": "259",
+        "province": "NU",
+        "species": "PICE.MAR",
+        "area_ha": 351.7162506552413,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:259:NU",
+        "ecodistrict_id": "259",
+        "province": "NU",
+        "species": "BROADLEAF",
+        "area_ha": 4.321785535197705,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:259:NU",
+        "ecodistrict_id": "259",
+        "province": "NU",
+        "species": "PINU.BAN",
+        "area_ha": 2.8964098035357893,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:259:NU",
+        "ecodistrict_id": "259",
+        "province": "NU",
+        "species": "PICE.GLA",
+        "area_ha": 110.01890792441554,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:259:NU",
+        "ecodistrict_id": "259",
+        "province": "NU",
+        "species": "LARI.LAR",
+        "area_ha": 42.9666517234873,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:266:NU",
+        "ecodistrict_id": "266",
+        "province": "NU",
+        "species": "PICE.MAR",
+        "area_ha": 79.6111615318805,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:266:NU",
+        "ecodistrict_id": "266",
+        "province": "NU",
+        "species": "BROADLEAF",
+        "area_ha": 5.451832526363432,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:266:NU",
+        "ecodistrict_id": "266",
+        "province": "NU",
+        "species": "PINU.BAN",
+        "area_ha": 0.9267614907585084,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:266:NU",
+        "ecodistrict_id": "266",
+        "province": "NU",
+        "species": "PICE.GLA",
+        "area_ha": 6.6038558289874345,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.1:266:NU",
+        "ecodistrict_id": "266",
+        "province": "NU",
+        "species": "LARI.LAR",
+        "area_ha": 11.536390838911757,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.3:305:QC",
+        "ecodistrict_id": "305",
+        "province": "QC",
+        "species": "PICE.MAR",
+        "area_ha": 1.2189846150577068,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.3:305:QC",
+        "ecodistrict_id": "305",
+        "province": "QC",
+        "species": "BROADLEAF",
+        "area_ha": 0.006545454729348421,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.3:305:QC",
+        "ecodistrict_id": "305",
+        "province": "QC",
+        "species": "PINU.BAN",
+        "area_ha": 0.154210539534688,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.3:305:QC",
+        "ecodistrict_id": "305",
+        "province": "QC",
+        "species": "PICE.GLA",
+        "area_ha": 0.13846154510974884,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.3:305:QC",
+        "ecodistrict_id": "305",
+        "province": "QC",
+        "species": "LARI.LAR",
+        "area_ha": 0.10179792903363705,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "ABIE.BAL",
+        "area_ha": 7.76001539407298,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "PICE.MAR",
+        "area_ha": 8970.679096862674,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "BROADLEAF",
+        "area_ha": 3247.5266388942255,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "PINU.BAN",
+        "area_ha": 1.6883419174700975,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "PINU.CON",
+        "area_ha": 0.045328968204557896,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "PICE.GLA",
+        "area_ha": 922.9189468130935,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:298:NU",
+        "ecodistrict_id": "298",
+        "province": "NU",
+        "species": "LARI.LAR",
+        "area_ha": 6839.371644866886,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:302:NL",
+        "ecodistrict_id": "302",
+        "province": "NL",
+        "species": "ABIE.BAL",
+        "area_ha": 409.9687441922724,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:302:NL",
+        "ecodistrict_id": "302",
+        "province": "NL",
+        "species": "PICE.MAR",
+        "area_ha": 2390.872818686068,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:302:NL",
+        "ecodistrict_id": "302",
+        "province": "NL",
+        "species": "BROADLEAF",
+        "area_ha": 56.66181162302382,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:302:NL",
+        "ecodistrict_id": "302",
+        "province": "NL",
+        "species": "PINU.BAN",
+        "area_ha": 161.06079835770652,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:302:NL",
+        "ecodistrict_id": "302",
+        "province": "NL",
+        "species": "PICE.GLA",
+        "area_ha": 347.5647064198274,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:302:NL",
+        "ecodistrict_id": "302",
+        "province": "NL",
+        "species": "LARI.LAR",
+        "area_ha": 164.84114506526385,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:303:NL",
+        "ecodistrict_id": "303",
+        "province": "NL",
+        "species": "ABIE.BAL",
+        "area_ha": 399.9564850809984,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:303:NL",
+        "ecodistrict_id": "303",
+        "province": "NL",
+        "species": "PICE.MAR",
+        "area_ha": 2097.3412522948347,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:303:NL",
+        "ecodistrict_id": "303",
+        "province": "NL",
+        "species": "BROADLEAF",
+        "area_ha": 64.71077084576245,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:303:NL",
+        "ecodistrict_id": "303",
+        "province": "NL",
+        "species": "PINU.BAN",
+        "area_ha": 122.38457983452827,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:303:NL",
+        "ecodistrict_id": "303",
+        "province": "NL",
+        "species": "PICE.GLA",
+        "area_ha": 748.8778919780161,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:303:NL",
+        "ecodistrict_id": "303",
+        "province": "NL",
+        "species": "LARI.LAR",
+        "area_ha": 188.0590320713818,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:304:NL",
+        "ecodistrict_id": "304",
+        "province": "NL",
+        "species": "ABIE.BAL",
+        "area_ha": 40.47159564495087,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:304:NL",
+        "ecodistrict_id": "304",
+        "province": "NL",
+        "species": "PICE.MAR",
+        "area_ha": 284.8565253727138,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:304:NL",
+        "ecodistrict_id": "304",
+        "province": "NL",
+        "species": "BROADLEAF",
+        "area_ha": 9.56642773177009,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:304:NL",
+        "ecodistrict_id": "304",
+        "province": "NL",
+        "species": "PINU.BAN",
+        "area_ha": 30.30819257721305,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:304:NL",
+        "ecodistrict_id": "304",
+        "province": "NL",
+        "species": "PICE.GLA",
+        "area_ha": 108.07825762126595,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "5.4:304:NL",
+        "ecodistrict_id": "304",
+        "province": "NL",
+        "species": "LARI.LAR",
+        "area_ha": 12.899005398270674,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "7.3:509:NB",
+        "ecodistrict_id": "509",
+        "province": "NB",
+        "species": "ABIE.BAL",
+        "area_ha": 0.013904494233429432,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "7.3:509:NB",
+        "ecodistrict_id": "509",
+        "province": "NB",
+        "species": "BROADLEAF",
+        "area_ha": 0.0745786502957344,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "7.3:509:NB",
+        "ecodistrict_id": "509",
+        "province": "NB",
+        "species": "PINU.BAN",
+        "area_ha": 0.03665730357170105,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "7.3:509:NB",
+        "ecodistrict_id": "509",
+        "province": "NB",
+        "species": "CONIFEROUS",
+        "area_ha": 0.11629213392734528,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "7.3:509:NB",
+        "ecodistrict_id": "509",
+        "province": "NB",
+        "species": "LARI.LAR",
+        "area_ha": 0.20856741070747375,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "ABIE.BAL",
+        "area_ha": 1.9335972188273445,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "PICE.MAR",
+        "area_ha": 84.3500673957169,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "BROADLEAF",
+        "area_ha": 41511.20556733804,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "PINU.BAN",
+        "area_ha": 113.09320177056361,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "PINU.CON",
+        "area_ha": 6.319343716255389,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "PICE.GLA",
+        "area_ha": 1186.9689877100755,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "9.2:695:AB",
+        "ecodistrict_id": "695",
+        "province": "AB",
+        "species": "LARI.LAR",
+        "area_ha": 125.75926197215449,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "11.1:857:NT",
+        "ecodistrict_id": "857",
+        "province": "NT",
+        "species": "PICE.MAR",
+        "area_ha": 12.152317212894559,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "11.1:857:NT",
+        "ecodistrict_id": "857",
+        "province": "NT",
+        "species": "BROADLEAF",
+        "area_ha": 16.96162079134956,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "11.1:857:NT",
+        "ecodistrict_id": "857",
+        "province": "NT",
+        "species": "PINU.BAN",
+        "area_ha": 0.4912749275099486,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "11.1:857:NT",
+        "ecodistrict_id": "857",
+        "province": "NT",
+        "species": "PICE.GLA",
+        "area_ha": 19.677062435541302,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "11.1:857:NT",
+        "ecodistrict_id": "857",
+        "province": "NT",
+        "species": "LARI.LAR",
+        "area_ha": 4.2677250248380005,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "ABIE.BAL",
+        "area_ha": 659.6126624740427,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "PICE.MAR",
+        "area_ha": 4.340005402453244,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "BROADLEAF",
+        "area_ha": 15679.60630500107,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "PSEU.MEN",
+        "area_ha": 1.3810657233698294,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "PINU.BAN",
+        "area_ha": 36.45179223630112,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "PINU.CON",
+        "area_ha": 4410.748008521507,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "CONIFEROUS",
+        "area_ha": 6283.763703049859,
+        "reason": "no_province_overlay_intersection"
+      },
+      {
+        "unit_id": "14.4:1018:SK",
+        "ecodistrict_id": "1018",
+        "province": "SK",
+        "species": "LARI.LAR",
+        "area_ha": 21.11643536493648,
+        "reason": "no_province_overlay_intersection"
+      }
+    ]
+  },
+  "control": {
+    "by_control_total_source": {
+      "tile_front_end_exact_species": {
+        "cells": 2344,
+        "area_ha": 305120062.3242326
+      },
+      "tile_front_end_group": {
+        "cells": 472,
+        "area_ha": 117199319.33809127
+      }
+    },
+    "by_selected_level": {
+      "tile": {
+        "cells": 2816,
+        "area_ha": 422319381.6623243
+      }
+    },
+    "by_evidence_tier": {
+      "rsyc_tile_exact": {
+        "cells": 805,
+        "area_ha": 252037806.23541927
+      },
+      "rsyc_tile_generic": {
+        "cells": 140,
+        "area_ha": 5560647.193346062
+      },
+      "rsyc_tile_group": {
+        "cells": 1871,
+        "area_ha": 164720928.2335582
+      }
+    },
+    "by_status": {
+      "built": {
+        "cells": 1872,
+        "area_ha": 272413661.432156
+      },
+      "reused_bc": {
+        "cells": 401,
+        "area_ha": 69247910.11766401
+      },
+      "reused_qc": {
+        "cells": 543,
+        "area_ha": 80657810.11250384
+      }
+    },
+    "by_species_kind": {
+      "group": {
+        "cells": 472,
+        "area_ha": 117199319.33809127
+      },
+      "species": {
+        "cells": 2344,
+        "area_ha": 305120062.3242326
+      }
+    },
+    "control_checks_not_all_pass": {
+      "cells": 48,
+      "area_ha": 2118845.5721095535
+    },
+    "multi_candidate_cells": 883,
+    "multi_candidate_area_ha": 147473304.571884,
+    "candidate_ratio_100": {
+      "n": 883,
+      "min": 1.0,
+      "p10": 1.0,
+      "median": 1.0,
+      "p90": 1.531573222165511,
+      "max": 2.0433597606554375,
+      "mean": 1.2027064276553254
+    },
+    "control_area_share": {
+      "n": 2816,
+      "min": 0.34615674970846944,
+      "p10": 0.8103276365314893,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0000000000000004,
+      "mean": 0.9550400202672218
+    },
+    "cells_with_control_area_share_below_half": 6
+  },
+  "factors": {
+    "backbone_test_range": [
+      0.68,
+      1.23
+    ],
+    "distribution": {
+      "n": 2816,
+      "min": 0.1390221507505315,
+      "p10": 0.5888200176105316,
+      "median": 0.9585172488868837,
+      "p90": 1.5079941718884688,
+      "max": 6.9515608933677315,
+      "mean": 1.0313682339241355
+    },
+    "bands": {
+      "below_0.5": 158,
+      "0.5_to_backbone_low": 341,
+      "backbone_test_range": 1694,
+      "backbone_high_to_2.0": 537,
+      "above_2.0": 86
+    },
+    "outside_backbone_test_range": 1122,
+    "outside_backbone_test_range_share": 0.3984375,
+    "outside_backbone_test_range_area_ha": 146251255.62025562,
+    "outside_backbone_test_range_area_share": 0.3463048630270885,
+    "lowest": [
+      {
+        "cell_id": "Q1|BROADLEAF",
+        "tile_id": "Q1",
+        "provinces": "YT",
+        "species": "BROADLEAF",
+        "area_ha": 2.420111225961804,
+        "control_factor": 0.1390221507505315,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_group",
+        "control_evidence_tier": "rsyc_tile_generic",
+        "control_status": "built",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "R10|PINU.CON",
+        "tile_id": "R10",
+        "provinces": "NT+NU",
+        "species": "PINU.CON",
+        "area_ha": 662.8249942977826,
+        "control_factor": 0.17854459298859332,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 0.9890020101603598,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "O2|PSEU.MEN",
+        "tile_id": "O2",
+        "provinces": "BC",
+        "species": "PSEU.MEN",
+        "area_ha": 0.0001405935361378231,
+        "control_factor": 0.18927831844071574,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "R8|PINU.CON",
+        "tile_id": "R8",
+        "provinces": "NT",
+        "species": "PINU.CON",
+        "area_ha": 172.94124620581488,
+        "control_factor": 0.19393654939346205,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "R9|PINU.CON",
+        "tile_id": "R9",
+        "provinces": "NT",
+        "species": "PINU.CON",
+        "area_ha": 50.34277631358287,
+        "control_factor": 0.20413622203798376,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "S8|PINU.CON",
+        "tile_id": "S8",
+        "provinces": "NT",
+        "species": "PINU.CON",
+        "area_ha": 1229.4789100090854,
+        "control_factor": 0.22011898920278386,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "H3|BROADLEAF",
+        "tile_id": "H3",
+        "provinces": "BC",
+        "species": "BROADLEAF",
+        "area_ha": 49571.97342837619,
+        "control_factor": 0.24855897474106461,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_group",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "K33|PINU.RES",
+        "tile_id": "K33",
+        "provinces": "NL",
+        "species": "PINU.RES",
+        "area_ha": 3.0340905142596695,
+        "control_factor": 0.25538108777163976,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "J17|BROADLEAF",
+        "tile_id": "J17",
+        "provinces": "MB+NU",
+        "species": "BROADLEAF",
+        "area_ha": 5581.12888207755,
+        "control_factor": 0.25743747634397884,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_group",
+        "control_evidence_tier": "rsyc_tile_generic",
+        "control_status": "built",
+        "control_area_share": 0.9993410698178866,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "Q8|PINU.CON",
+        "tile_id": "Q8",
+        "provinces": "NT",
+        "species": "PINU.CON",
+        "area_ha": 427.1266969292104,
+        "control_factor": 0.2613362489649611,
+        "factor_flag": "below_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      }
+    ],
+    "highest": [
+      {
+        "cell_id": "F3|PICE.MAR",
+        "tile_id": "F3",
+        "provinces": "BC",
+        "species": "PICE.MAR",
+        "area_ha": 3.0237977759031735e-07,
+        "control_factor": 6.9515608933677315,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "H2|PICE.MAR",
+        "tile_id": "H2",
+        "provinces": "BC",
+        "species": "PICE.MAR",
+        "area_ha": 5.660748432562051,
+        "control_factor": 5.111774867956692,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "F4|PINU.PON",
+        "tile_id": "F4",
+        "provinces": "BC",
+        "species": "PINU.PON",
+        "area_ha": 27157.9914601543,
+        "control_factor": 4.867725484208972,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0000000000000002,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "E6|PINU.PON",
+        "tile_id": "E6",
+        "provinces": "BC",
+        "species": "PINU.PON",
+        "area_ha": 9747.510066117333,
+        "control_factor": 4.629731954001351,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0000000000000002,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "E5|PINU.PON",
+        "tile_id": "E5",
+        "provinces": "BC",
+        "species": "PINU.PON",
+        "area_ha": 8228.560374021159,
+        "control_factor": 4.176042618779883,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 0.9999999999999998,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "I5|PINU.PON",
+        "tile_id": "I5",
+        "provinces": "BC",
+        "species": "PINU.PON",
+        "area_ha": 63.346933483647376,
+        "control_factor": 4.175180546153567,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "F6|PINU.PON",
+        "tile_id": "F6",
+        "provinces": "BC",
+        "species": "PINU.PON",
+        "area_ha": 5554.824706054076,
+        "control_factor": 3.949013059760848,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "K2|PICE.MAR",
+        "tile_id": "K2",
+        "provinces": "BC",
+        "species": "PICE.MAR",
+        "area_ha": 62.3982964551553,
+        "control_factor": 3.851128235167902,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "F5|PINU.PON",
+        "tile_id": "F5",
+        "provinces": "BC",
+        "species": "PINU.PON",
+        "area_ha": 60301.291966434874,
+        "control_factor": 3.830787825572933,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "reused_bc",
+        "control_area_share": 1.0000000000000002,
+        "control_candidate_ratio_100": 1.0
+      },
+      {
+        "cell_id": "T3|PICE.GLA",
+        "tile_id": "T3",
+        "provinces": "YT",
+        "species": "PICE.GLA",
+        "area_ha": 8951.308451508938,
+        "control_factor": 3.8132317870968633,
+        "factor_flag": "above_backbone_test_range",
+        "control_total_source": "tile_front_end_exact_species",
+        "control_evidence_tier": "rsyc_tile_group",
+        "control_status": "built",
+        "control_area_share": 0.9999999999999998,
+        "control_candidate_ratio_100": 1.0
+      }
+    ]
+  },
+  "residuals": {
+    "by_age": {
+      "50": {
+        "relative": {
+          "n": 2816,
+          "min": -0.5409627838344875,
+          "p10": -0.2952372849655642,
+          "median": -0.059126012072128684,
+          "p90": 0.4016459420297915,
+          "max": 1.6628206794733302,
+          "mean": 0.005275469670880343
+        },
+        "absolute_relative": {
+          "n": 2816,
+          "min": 4.808873637633221e-05,
+          "p10": 0.029212885367998032,
+          "median": 0.1063466251818824,
+          "p90": 0.40164594202979204,
+          "max": 1.6628206794733302,
+          "mean": 0.18577647954255802
+        }
+      },
+      "100": {
+        "relative": {
+          "n": 2816,
+          "min": -1.9851522637370408e-16,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 1.9733305690842217e-16,
+          "mean": 1.0017416742416858e-18
+        },
+        "absolute_relative": {
+          "n": 2816,
+          "min": 0.0,
+          "p10": 0.0,
+          "median": 0.0,
+          "p90": 0.0,
+          "max": 1.9851522637370408e-16,
+          "mean": 1.222004574351369e-17
+        }
+      },
+      "150": {
+        "relative": {
+          "n": 2816,
+          "min": -0.35481765176955715,
+          "p10": -0.12763389588964186,
+          "median": -0.00019818518233826268,
+          "p90": 0.35205220026149614,
+          "max": 0.7420973228115019,
+          "mean": 0.0546565537085112
+        },
+        "absolute_relative": {
+          "n": 2816,
+          "min": 0.0001346851603810797,
+          "p10": 0.00019818518233848516,
+          "median": 0.05734667458388182,
+          "p90": 0.3536242481037014,
+          "max": 0.7420973228115019,
+          "mean": 0.12646442768063862
+        }
+      }
+    },
+    "rmse_50_150": {
+      "n": 2816,
+      "min": 0.0011453924435400333,
+      "p10": 0.03763190454824508,
+      "median": 0.1049023909059894,
+      "p90": 0.3796468982388056,
+      "max": 1.1843489708798207,
+      "mean": 0.16979143241077646
+    },
+    "max_abs_residual_at_control_age": 1.9851522637370408e-16,
+    "definition": "(control_factor * composition_age - control_age) / control_age"
+  },
+  "composition": {
+    "by_selected_level": {
+      "ecodistrict": {
+        "records": 13557,
+        "area_ha": 398782985.7129716
+      },
+      "ecoprovince": {
+        "records": 925,
+        "area_ha": 3587924.7238620636
+      },
+      "ecoregion": {
+        "records": 1673,
+        "area_ha": 11204648.835155254
+      },
+      "ecozone": {
+        "records": 2056,
+        "area_ha": 8743822.390335117
+      }
+    },
+    "by_status": {
+      "built": {
+        "records": 17181,
+        "area_ha": 404873283.2369631
+      },
+      "cmai_target_unreachable": {
+        "records": 1030,
+        "area_ha": 17446098.42536108
+      }
+    },
+    "by_backbone_tier": {
+      "rsyc_direct": {
+        "records": 5928,
+        "area_ha": 255653646.12704876
+      },
+      "rsyc_fallback": {
+        "records": 4062,
+        "area_ha": 20080932.62778137
+      },
+      "rsyc_group": {
+        "records": 8221,
+        "area_ha": 146584802.90749288
+      }
+    },
+    "fallback_records": 4654,
+    "fallback_area_ha": 23536395.949352447,
+    "unreachable_records": 1030,
+    "unreachable_area_ha": 17446098.425361037
+  },
+  "verification": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "area_conservation",
+        "passed": true,
+        "detail": {
+          "max_cell_residual_ha": 0.0,
+          "total_residual_ha": 0.0
+        }
+      },
+      {
+        "check": "every_cell_has_a_factor_or_control_total_missing",
+        "passed": true,
+        "detail": {
+          "undecided_cells": [],
+          "count": 0
+        }
+      },
+      {
+        "check": "control_factors_finite_and_positive",
+        "passed": true,
+        "detail": {
+          "factors": 2816
+        }
+      },
+      {
+        "check": "residual_at_control_age_is_zero",
+        "passed": true,
+        "detail": {
+          "max_abs_residual": 1.9851522637370408e-16,
+          "tolerance": 1e-12
+        }
+      },
+      {
+        "check": "every_cell_carries_positive_area",
+        "passed": true,
+        "detail": {
+          "cells_without_area": [],
+          "count": 0
+        }
+      },
+      {
+        "check": "composition_area_matches_area_frame",
+        "passed": true,
+        "detail": {
+          "mismatched_records": 0,
+          "max_abs_gap_ha": 4.656612873077393e-10
+        }
+      },
+      {
+        "check": "overlay_fractions_sum_to_one_per_unit",
+        "passed": true,
+        "detail": {
+          "units": 831,
+          "max_abs_gap": 2.220446049250313e-16,
+          "tolerance": 1e-09
+        }
+      },
+      {
+        "check": "production_library_province_cells_match",
+        "passed": true,
+        "detail": {
+          "compared": 3688,
+          "max_abs_area_difference_ha": 2.3283064365386963e-10,
+          "absent": 0
+        }
+      }
+    ]
+  },
+  "grain_sensitivity": {
+    "grain": "tile_province_species",
+    "cells": 3773,
+    "cells_with_control": 3773,
+    "control_total_missing": 0,
+    "factors": {
+      "n": 3773,
+      "min": 0.1390221507505315,
+      "p10": 0.5796552179947297,
+      "median": 0.9577759576166054,
+      "p90": 1.487496840677784,
+      "max": 6.9515608933677315,
+      "mean": 1.022964819042915
+    },
+    "outside_backbone_test_range": 1527,
+    "residual_rmse_50_150": {
+      "n": 3773,
+      "min": 0.0006644114948204724,
+      "p10": 0.03628521234144267,
+      "median": 0.09372273720788155,
+      "p90": 0.38327264683496887,
+      "max": 1.1843489708798207,
+      "mean": 0.16704074730219384
+    },
+    "note": "Same method and same inputs at the other cell grain; reported as a sensitivity only. The published factors are the build grain."
+  },
+  "cross_check": {
+    "status": "compared",
+    "production_library_path": "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/assortments/rsyc_tile_production/rsyc_tile_production_library.csv",
+    "province_intersection_cells_compared": 3688,
+    "max_abs_area_difference_ha": 2.3283064365386963e-10,
+    "province_intersection_cells_absent_from_allocation": 0,
+    "mixed_basis_cells_excluded": 85,
+    "library_no_province_intersection_area_ha": 156379.86011338176,
+    "unallocated_area_ha": 156379.86011338176,
+    "unallocated_matches_library_no_province_intersection": true,
+    "note": "The upstream tile production library allocates the same ecodistrict x province x species area with fraction_of_district_province and adds a documented district fallback for units with no province intersection. This build uses the province overlay only and does not invent a fallback fraction."
+  },
+  "runtime_seconds": 2.4,
+  "outputs": [
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/factors.csv",
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/allocation.csv",
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/summary.json",
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/REPORT.md",
+    "/tmp/opencode/ncr-v1/notes/reports/national-rsyc-control-reconciliation-v1.md"
+  ],
+  "outputs_display": [
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/factors.csv",
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/allocation.csv",
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/summary.json",
+    "/srv/shared-data/gep/jupyterhub16-projects/clews-c2070-fresh/data/derived/national/rsyc_control_reconciliation_v1/REPORT.md",
+    "notes/reports/national-rsyc-control-reconciliation-v1.md"
+  ]
+}
